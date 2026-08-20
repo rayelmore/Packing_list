@@ -2,254 +2,169 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cabot Cape Breton Packing List</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cabot Cape Breton Packing Guide</title>
 <style>
-  :root {
-    --green: #1A6B3A;
-    --gold: #C9A84C;
-    --bg: #FAF9F6;
-  }
-  * { box-sizing: border-box; }
-  body {
-    font-family: 'Segoe UI', system-ui, sans-serif;
-    background: var(--bg);
-    margin: 0;
-    padding: 0 0 40px 0;
-    color: #1e1e1e;
-  }
-  header {
-    background: var(--green);
-    color: white;
-    padding: 28px 20px 22px;
-    text-align: center;
-  }
-  header h1 {
-    margin: 0 0 4px;
-    font-size: 1.5rem;
-    letter-spacing: 0.5px;
-  }
-  header p {
-    margin: 0;
-    color: var(--gold);
-    font-size: 0.95rem;
-    font-weight: 600;
-  }
-  .progress-wrap {
-    max-width: 600px;
-    margin: 18px auto 0;
-    padding: 0 20px;
-  }
-  .progress-bar {
-    background: #e5e2da;
-    border-radius: 20px;
-    overflow: hidden;
-    height: 10px;
-  }
-  .progress-fill {
-    background: var(--gold);
-    height: 100%;
-    width: 0%;
-    transition: width 0.3s ease;
-  }
-  .progress-label {
-    text-align: center;
-    font-size: 0.85rem;
-    color: #555;
-    margin-top: 6px;
-  }
-  main {
-    max-width: 600px;
-    margin: 24px auto 0;
-    padding: 0 20px;
-  }
-  .section {
-    background: white;
-    border-radius: 10px;
-    margin-bottom: 18px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-    overflow: hidden;
-    border-left: 4px solid var(--green);
-  }
-  .section-header {
-    background: #f2f0ea;
-    padding: 12px 16px;
-    font-weight: 700;
-    color: var(--green);
-    font-size: 1rem;
-    letter-spacing: 0.3px;
-  }
-  ul {
-    list-style: none;
-    margin: 0;
-    padding: 6px 0;
-  }
-  li {
-    padding: 10px 16px;
-    border-bottom: 1px solid #f0efe9;
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    cursor: pointer;
-  }
-  li:last-child { border-bottom: none; }
-  li input[type="checkbox"] {
-    width: 20px;
-    height: 20px;
-    accent-color: var(--green);
-    margin-top: 1px;
-    flex-shrink: 0;
-  }
-  li span {
-    font-size: 0.97rem;
-    line-height: 1.35;
-  }
-  li.checked span {
-    text-decoration: line-through;
-    color: #999;
-  }
-  footer {
-    max-width: 600px;
-    margin: 10px auto 0;
-    padding: 0 20px;
-    text-align: center;
-    font-size: 0.8rem;
-    color: #888;
-  }
-  .reset-btn {
-    display: block;
-    margin: 20px auto 0;
-    background: var(--green);
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    cursor: pointer;
-  }
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 700px; margin: 0 auto; padding: 1.5rem; color: #1a1a1a; background: #fff; }
+  h1 { font-size: 20px; font-weight: 700; margin: 0 0 4px; }
+  .subtitle { font-size: 13px; color: #6b7280; margin-bottom: 1.25rem; }
+  h2 { font-size: 15px; font-weight: 600; margin: 1.75rem 0 8px; border-bottom: 1px solid #e5e5e5; padding-bottom: 6px; }
+  .alert { border-radius: 8px; padding: 10px 14px; font-size: 13px; display: flex; gap: 10px; margin: 12px 0; }
+  .alert-warn { background: #fefce8; color: #92400e; border: 1px solid #fde68a; }
+  .alert-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+  .day-row { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f0f0f0; align-items: flex-start; }
+  .day-row:last-child { border-bottom: none; }
+  .badge { min-width: 70px; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px; text-align: center; line-height: 1.5; flex-shrink: 0; }
+  .badge-travel { background: #f3f4f6; color: #4b5563; }
+  .badge-golf { background: #dbeafe; color: #1e40af; }
+  .badge-event { background: #dcfce7; color: #166534; }
+  .day-title { font-size: 14px; font-weight: 600; }
+  .day-sub { font-size: 12px; color: #6b7280; margin-top: 3px; }
+  .schedule { list-style: none; padding: 0; margin: 6px 0 0; }
+  .schedule li { font-size: 12px; color: #374151; padding: 2px 0; }
+  .schedule li b { color: #1a1a1a; font-weight: 600; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 20px; margin: 5px 4px 0 0; background: #f3f4f6; color: #4b5563; border: 1px solid #e5e7eb; }
+  .wpill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 2px 8px; border-radius: 20px; margin-left: 6px; font-weight: 500; white-space: nowrap; }
+  .wpill-sun { background: #dcfce7; color: #166534; }
+  .wpill-cloud { background: #e5e7eb; color: #374151; }
+  .wpill-unknown { background: #fef9c3; color: #92400e; }
+  .totals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 1rem 0; }
+  .tcard { background: #f9fafb; border-radius: 8px; padding: 12px; text-align: center; border: 1px solid #e5e7eb; }
+  .tnum { font-size: 24px; font-weight: 700; color: #1a1a1a; }
+  .tlabel { font-size: 11px; color: #6b7280; margin-top: 2px; }
+  ul.checklist { list-style: none; padding: 0; margin: 0; }
+  ul.checklist li { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+  ul.checklist li:last-child { border-bottom: none; }
+  ul.checklist li::before { content: "✓"; color: #16a34a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  @media (max-width: 500px) { .totals { grid-template-columns: repeat(2,1fr); } }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>🏌️ Cabot Cape Breton Packing List</h1>
-  <p>Aug 26 – Aug 30, 2026</p>
-</header>
+<h1>🏌️ Cabot Cape Breton Packing Guide</h1>
+<div class="subtitle">Gold Crown Golf — 2026 Real Women Golf Trip · Aug 26–30, 2026</div>
 
-<div class="progress-wrap">
-  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-  <div class="progress-label" id="progressLabel">0 of 0 packed</div>
+<div class="alert alert-warn">⚠️ Day 1 has a confirmed forecast (mix of sun/cloud, high 22°C/72°F). Days 2–5 are beyond the reliable forecast window as of Aug 20 — normals for the area run ~21°C/70°F highs, 13°C/55°F lows, with a real chance of coastal fog/showers. Recheck a couple days before departure.</div>
+
+<h2>Day-by-day</h2>
+
+<div class="day-row">
+  <div class="badge badge-travel">Wed 8/26<br>Arrive</div>
+  <div>
+    <div class="day-title">Halifax arrival & hotel <span class="wpill wpill-sun">☀ 22°C/72°F</span></div>
+    <div class="day-sub">Mix of sun and cloud — mild travel day</div>
+    <ul class="schedule">
+      <li><b>9:00am</b> Arrive Halifax Airport</li>
+      <li><b>4:00pm</b> Check in — Hilton Garden Inn Halifax</li>
+      <li><b>7:00pm</b> Meet & Greet</li>
+    </ul>
+    <div><span class="tag">Travel outfit</span><span class="tag">Casual evening outfit</span></div>
+  </div>
 </div>
 
-<main id="checklist"></main>
+<div class="day-row">
+  <div class="badge badge-golf">Thu 8/27<br>Golf</div>
+  <div>
+    <div class="day-title">Resort arrival + The Nest <span class="wpill wpill-unknown">? ~21°C/70°F normal</span></div>
+    <div class="day-sub">Beyond forecast range — pack for cool morning shuttle, mild afternoon golf</div>
+    <ul class="schedule">
+      <li><b>7:30am</b> Depart hotel for Cabot Cape Breton</li>
+      <li><b>11:00am–1:00pm</b> Resort arrival, store luggage, lunch</li>
+      <li><b>1:36pm</b> Golf — The Nest (Par 3, 11 holes, Cabot Cliffs)</li>
+      <li><b>4:00pm</b> Final resort check-in</li>
+      <li><b>7:30pm</b> Group Photo & Dinner</li>
+    </ul>
+    <div><span class="tag">Golf outfit 1</span><span class="tag">Layer for shuttle</span><span class="tag">Nice outfit — dinner</span></div>
+  </div>
+</div>
 
-<button class="reset-btn" onclick="resetAll()">Reset Checklist</button>
+<div class="day-row">
+  <div class="badge badge-golf">Fri 8/28<br>Golf</div>
+  <div>
+    <div class="day-title">Putting Contest + Cabot Links <span class="wpill wpill-unknown">? ~21°C/70°F normal</span></div>
+    <div class="day-sub">Exposed, windy links course — dress in layers</div>
+    <ul class="schedule">
+      <li><b>9:45am</b> Putting Contest — Links course green</li>
+      <li><b>10:36am</b> Golf — Cabot Links Course</li>
+      <li><b>7:30pm</b> Group Dinner/Activity</li>
+    </ul>
+    <div><span class="tag">Golf outfit 2</span><span class="tag">Rain layer ready</span><span class="tag">Casual evening outfit</span></div>
+  </div>
+</div>
 
-<footer>Weather note: mild ~70s°F days, cooler evenings (mid-50s°F), coastal fog/shower chance. Confirm forecast closer to departure.</footer>
+<div class="day-row">
+  <div class="badge badge-golf">Sat 8/29<br>Golf</div>
+  <div>
+    <div class="day-title">Cabot Cliffs + Awards Dinner <span class="wpill wpill-unknown">? ~21°C/70°F normal</span></div>
+    <div class="day-sub">Biggest event day of the trip — most exposed course on property</div>
+    <ul class="schedule">
+      <li><b>11:00am</b> Group Photo — practice green</li>
+      <li><b>11:46am</b> Golf — Cabot Cliffs</li>
+      <li><b>8:00pm</b> Group Dinner and Awards</li>
+    </ul>
+    <div><span class="tag">Golf outfit 3</span><span class="tag">Rain layer ready</span><span class="tag">Dressiest outfit — Awards Dinner</span></div>
+  </div>
+</div>
 
-<script>
-const data = {
-  "⛳ Golf Gear (3 rounds — The Nest, Cabot Links, Cabot Cliffs)": [
-    "Golf clubs (or confirm rental/shipping arrangements)",
-    "Golf shoes + backup pair (wet grass/fog on coastal courses)",
-    "Short-sleeve golf shirts",
-    "Light long-sleeve or quarter-zip for cool morning tee times",
-    "Packable, wind-resistant rain jacket",
-    "Golf glove(s) — pack an extra in case of rain",
-    "Sunglasses",
-    "Hat or visor",
-    "Sunscreen",
-    "SPF lip balm"
-  ],
-  "🧥 Layers for Variable Weather": [
-    "Light packable puffer or fleece for evenings",
-    "A few short-sleeve shirts for warmer afternoons",
-    "One pair of jeans/pants for travel days & cool evenings",
-    "Comfortable walking shoes for non-golf time"
-  ],
-  "🎉 Event-Specific Outfits": [
-    "Nice outfit — Group Photo & Dinner (Day 2, Thu Aug 27)",
-    "Nice outfit — Group Dinner and Awards (Day 4, Sat Aug 29)",
-    "Comfortable outfit — Putting Contest (Day 3 morning, Fri Aug 28)"
-  ],
-  "✈️ Travel Days": [
-    "Layers for flight/shuttle (planes & airports run cold)",
-    "Compact daypack for Day 2 luggage-storage/lunch window",
-    "Travel documents / ID for Halifax airport legs"
-  ],
-  "🎒 Odds & Ends": [
-    "Phone charger",
-    "Portable battery pack (long shuttle rides)",
-    "Reusable water bottle",
-    "Small packable umbrella",
-    "Toiletries"
-  ]
-};
+<div class="day-row">
+  <div class="badge badge-event">Sun 8/30<br>Depart</div>
+  <div>
+    <div class="day-title">Check out & fly home <span class="wpill wpill-unknown">? ~21°C/70°F normal</span></div>
+    <div class="day-sub">Early departure — dress for the shuttle and flight</div>
+    <ul class="schedule">
+      <li><b>6:00am</b> Check out</li>
+      <li><b>6:30am</b> Load shuttles</li>
+      <li><b>7:00am</b> Depart resort for Halifax Airport (~11:30am arrival)</li>
+    </ul>
+    <div><span class="tag">Comfortable travel outfit</span></div>
+  </div>
+</div>
 
-const checklist = document.getElementById('checklist');
-let totalItems = 0;
+<h2>Outfit totals — packing light</h2>
+<div class="totals">
+  <div class="tcard"><div class="tnum">3</div><div class="tlabel">Golf outfits</div></div>
+  <div class="tcard"><div class="tnum">3</div><div class="tlabel">Evening/dinner outfits</div></div>
+  <div class="tcard"><div class="tnum">5</div><div class="tlabel">Nights</div></div>
+  <div class="tcard"><div class="tnum">2</div><div class="tlabel">Rain-risk rounds</div></div>
+</div>
 
-Object.entries(data).forEach(([section, items]) => {
-  const sectionDiv = document.createElement('div');
-  sectionDiv.className = 'section';
+<h2>Golf bag (3 rounds — The Nest, Cabot Links, Cabot Cliffs)</h2>
+<ul class="checklist">
+  <li>Golf clubs (or confirm rental/shipping arrangements)</li>
+  <li>Golf shoes + backup pair — coastal courses mean wet grass/fog</li>
+  <li>3 golf tops — short sleeve, plus a light long-sleeve/quarter-zip for cool starts</li>
+  <li>Packable, wind-resistant rain jacket — Cabot is exposed and windy</li>
+  <li>Golf glove(s), extra in case of rain</li>
+  <li>Sunglasses + hat/visor — UV runs high there in August</li>
+  <li>Sunscreen, SPF lip balm</li>
+</ul>
 
-  const headerDiv = document.createElement('div');
-  headerDiv.className = 'section-header';
-  headerDiv.textContent = section;
-  sectionDiv.appendChild(headerDiv);
+<h2>Layers for variable weather</h2>
+<ul class="checklist">
+  <li>Light packable puffer or fleece for evenings (lows dip to ~13–16°C/55–60°F)</li>
+  <li>A few short-sleeve shirts for warmer afternoons</li>
+  <li>One pair of jeans/pants for travel days and cool evenings</li>
+  <li>Comfortable walking shoes for non-golf time</li>
+</ul>
 
-  const ul = document.createElement('ul');
-  items.forEach((item, idx) => {
-    totalItems++;
-    const li = document.createElement('li');
-    const id = section.replace(/\s+/g,'') + idx;
-    li.innerHTML = `<input type="checkbox" id="${id}"><span>${item}</span>`;
-    li.onclick = (e) => {
-      if (e.target.tagName !== 'INPUT') {
-        const cb = li.querySelector('input');
-        cb.checked = !cb.checked;
-      }
-      li.classList.toggle('checked', li.querySelector('input').checked);
-      updateProgress();
-      saveState();
-    };
-    li.querySelector('input').onclick = (e) => e.stopPropagation();
-    li.querySelector('input').onchange = () => {
-      li.classList.toggle('checked', li.querySelector('input').checked);
-      updateProgress();
-      saveState();
-    };
-    ul.appendChild(li);
-  });
-  sectionDiv.appendChild(ul);
-  checklist.appendChild(sectionDiv);
-});
+<h2>Event-specific outfits</h2>
+<ul class="checklist">
+  <li>Nice outfit — Group Photo & Dinner (Thu 8/27)</li>
+  <li>Dressiest outfit — Group Dinner and Awards (Sat 8/29)</li>
+  <li>Comfortable outfit — Putting Contest (Fri 8/28 morning)</li>
+</ul>
 
-function updateProgress() {
-  const total = document.querySelectorAll('input[type="checkbox"]').length;
-  const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
-  const pct = total ? Math.round((checked/total)*100) : 0;
-  document.getElementById('progressFill').style.width = pct + '%';
-  document.getElementById('progressLabel').textContent = `${checked} of ${total} packed`;
-}
+<h2>Odds & ends</h2>
+<ul class="checklist">
+  <li>Phone charger, portable battery pack (long shuttle rides)</li>
+  <li>Reusable water bottle</li>
+  <li>Small packable umbrella</li>
+  <li>Travel documents/ID for the Halifax airport legs</li>
+  <li>Compact daypack for the Day 2 luggage-storage/lunch window before check-in</li>
+  <li>Toiletries</li>
+</ul>
 
-function saveState() {
-  const state = {};
-  document.querySelectorAll('input[type="checkbox"]').forEach(cb => state[cb.id] = cb.checked);
-  window.__packingState = state;
-}
-
-function resetAll() {
-  document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-    cb.checked = false;
-    cb.closest('li').classList.remove('checked');
-  });
-  updateProgress();
-  saveState();
-}
-
-updateProgress();
-</script>
+<div class="alert alert-info">ℹ️ Days 2–5 weather is still an estimate. Worth checking the forecast again 2–3 days out — if showers firm up for Cabot Cliffs on Saturday (the Awards Dinner day), you'll want the rain layer easily accessible in your golf bag rather than buried in a suitcase.</div>
 
 </body>
 </html>
