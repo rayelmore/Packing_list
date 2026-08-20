@@ -1,146 +1,255 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Detroit Trip Packing Guide</title>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cabot Cape Breton Packing List</title>
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 700px; margin: 0 auto; padding: 1.5rem; color: #1a1a1a; background: #fff; }
-  h1 { font-size: 20px; font-weight: 600; margin: 0 0 1.5rem; }
-  h2 { font-size: 15px; font-weight: 600; margin: 1.5rem 0 8px; border-bottom: 1px solid #e5e5e5; padding-bottom: 6px; }
-  .alert { border-radius: 8px; padding: 10px 14px; font-size: 13px; display: flex; gap: 10px; margin: 12px 0; }
-  .alert-warn { background: #fefce8; color: #92400e; border: 1px solid #fde68a; }
-  .alert-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
-  .day-row { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0f0f0; align-items: flex-start; }
-  .day-row:last-child { border-bottom: none; }
-  .badge { min-width: 68px; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; text-align: center; line-height: 1.5; flex-shrink: 0; }
-  .badge-golf { background: #dbeafe; color: #1e40af; }
-  .badge-wed { background: #dcfce7; color: #166534; }
-  .badge-warn { background: #fef9c3; color: #92400e; }
-  .badge-neutral { background: #f3f4f6; color: #4b5563; }
-  .day-title { font-size: 14px; font-weight: 600; }
-  .day-sub { font-size: 12px; color: #6b7280; margin-top: 2px; }
-  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 20px; margin: 3px 3px 0 0; background: #f3f4f6; color: #4b5563; border: 1px solid #e5e7eb; }
-  .wpill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 2px 8px; border-radius: 20px; margin-left: 6px; font-weight: 500; }
-  .wpill-sun { background: #dcfce7; color: #166534; }
-  .wpill-rain { background: #fef9c3; color: #92400e; }
-  .totals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 1rem 0; }
-  .tcard { background: #f9fafb; border-radius: 8px; padding: 12px; text-align: center; border: 1px solid #e5e7eb; }
-  .tnum { font-size: 26px; font-weight: 700; color: #1a1a1a; }
-  .tlabel { font-size: 11px; color: #6b7280; margin-top: 2px; }
-  ul { list-style: none; padding: 0; margin: 0; }
-  li { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+  :root {
+    --green: #1A6B3A;
+    --gold: #C9A84C;
+    --bg: #FAF9F6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    margin: 0;
+    padding: 0 0 40px 0;
+    color: #1e1e1e;
+  }
+  header {
+    background: var(--green);
+    color: white;
+    padding: 28px 20px 22px;
+    text-align: center;
+  }
+  header h1 {
+    margin: 0 0 4px;
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+  }
+  header p {
+    margin: 0;
+    color: var(--gold);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .progress-wrap {
+    max-width: 600px;
+    margin: 18px auto 0;
+    padding: 0 20px;
+  }
+  .progress-bar {
+    background: #e5e2da;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 10px;
+  }
+  .progress-fill {
+    background: var(--gold);
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .progress-label {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #555;
+    margin-top: 6px;
+  }
+  main {
+    max-width: 600px;
+    margin: 24px auto 0;
+    padding: 0 20px;
+  }
+  .section {
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    overflow: hidden;
+    border-left: 4px solid var(--green);
+  }
+  .section-header {
+    background: #f2f0ea;
+    padding: 12px 16px;
+    font-weight: 700;
+    color: var(--green);
+    font-size: 1rem;
+    letter-spacing: 0.3px;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 6px 0;
+  }
+  li {
+    padding: 10px 16px;
+    border-bottom: 1px solid #f0efe9;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+  }
   li:last-child { border-bottom: none; }
-  li::before { content: "✓"; color: #16a34a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
-  @media (max-width: 500px) { .totals { grid-template-columns: repeat(2,1fr); } }
+  li input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--green);
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+  li span {
+    font-size: 0.97rem;
+    line-height: 1.35;
+  }
+  li.checked span {
+    text-decoration: line-through;
+    color: #999;
+  }
+  footer {
+    max-width: 600px;
+    margin: 10px auto 0;
+    padding: 0 20px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #888;
+  }
+  .reset-btn {
+    display: block;
+    margin: 20px auto 0;
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
 </style>
 </head>
 <body>
-<h1>Detroit 5-day packing guide</h1>
 
-<div class="alert alert-warn">⚠️ Detroit in mid-July runs 85–91°F with ~65% humidity. Heat management is your biggest challenge — not cold. Tee off early every day you can.</div>
+<header>
+  <h1>🏌️ Cabot Cape Breton Packing List</h1>
+  <p>Aug 26 – Aug 30, 2026</p>
+</header>
 
-<h2>Day-by-day</h2>
-
-<div class="day-row">
-  <div class="badge badge-neutral">Wed 7/8<br>Arrive</div>
-  <div>
-    <div class="day-title">Travel day <span class="wpill wpill-sun">☀ ~86°F</span></div>
-    <div class="day-sub">Settle in, explore the Riverwalk or grab dinner downtown</div>
-    <div><span class="tag">Casual outfit 1</span></div>
-  </div>
+<div class="progress-wrap">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0 of 0 packed</div>
 </div>
 
-<div class="day-row">
-  <div class="badge badge-golf">Thu 7/9<br>Golf</div>
-  <div>
-    <div class="day-title">Round 1 <span class="wpill wpill-sun">☀ ~85°F clear</span></div>
-    <div class="day-sub">Best weather day — tee off early if possible</div>
-    <div><span class="tag">Golf outfit 1</span><span class="tag">Casual eve</span></div>
-  </div>
-</div>
+<main id="checklist"></main>
 
-<div class="day-row">
-  <div class="badge badge-golf">Fri 7/10<br>Golf</div>
-  <div>
-    <div class="day-title">Round 2 <span class="wpill wpill-sun">☀ ~89°F</span></div>
-    <div class="day-sub">Getting hotter — morning tee time strongly recommended</div>
-    <div><span class="tag">Golf outfit 2</span><span class="tag">Casual eve</span></div>
-  </div>
-</div>
+<button class="reset-btn" onclick="resetAll()">Reset Checklist</button>
 
-<div class="day-row">
-  <div class="badge badge-warn">Sat 7/11<br>Golf</div>
-  <div>
-    <div class="day-title">Round 3 <span class="wpill wpill-rain">⛈ 40% storms · 90°F</span></div>
-    <div class="day-sub">Classic Detroit summer: hot morning, afternoon pop-up thunderstorms</div>
-    <div><span class="tag">Golf outfit 3</span><span class="tag">Rain jacket ready</span><span class="tag">Casual eve</span></div>
-  </div>
-</div>
+<footer>Weather note: mild ~70s°F days, cooler evenings (mid-50s°F), coastal fog/shower chance. Confirm forecast closer to departure.</footer>
 
-<div class="day-row">
-  <div class="badge badge-wed">Sun 7/12<br>Wedding</div>
-  <div>
-    <div class="day-title">Wedding day <span class="wpill wpill-sun">☀ ~88°F</span></div>
-    <div class="day-sub">Suit is covered — but pack a light undershirt, you'll need it</div>
-    <div><span class="tag">Suit (packed)</span><span class="tag">Light undershirt</span></div>
-  </div>
-</div>
+<script>
+const data = {
+  "⛳ Golf Gear (3 rounds — The Nest, Cabot Links, Cabot Cliffs)": [
+    "Golf clubs (or confirm rental/shipping arrangements)",
+    "Golf shoes + backup pair (wet grass/fog on coastal courses)",
+    "Short-sleeve golf shirts",
+    "Light long-sleeve or quarter-zip for cool morning tee times",
+    "Packable, wind-resistant rain jacket",
+    "Golf glove(s) — pack an extra in case of rain",
+    "Sunglasses",
+    "Hat or visor",
+    "Sunscreen",
+    "SPF lip balm"
+  ],
+  "🧥 Layers for Variable Weather": [
+    "Light packable puffer or fleece for evenings",
+    "A few short-sleeve shirts for warmer afternoons",
+    "One pair of jeans/pants for travel days & cool evenings",
+    "Comfortable walking shoes for non-golf time"
+  ],
+  "🎉 Event-Specific Outfits": [
+    "Nice outfit — Group Photo & Dinner (Day 2, Thu Aug 27)",
+    "Nice outfit — Group Dinner and Awards (Day 4, Sat Aug 29)",
+    "Comfortable outfit — Putting Contest (Day 3 morning, Fri Aug 28)"
+  ],
+  "✈️ Travel Days": [
+    "Layers for flight/shuttle (planes & airports run cold)",
+    "Compact daypack for Day 2 luggage-storage/lunch window",
+    "Travel documents / ID for Halifax airport legs"
+  ],
+  "🎒 Odds & Ends": [
+    "Phone charger",
+    "Portable battery pack (long shuttle rides)",
+    "Reusable water bottle",
+    "Small packable umbrella",
+    "Toiletries"
+  ]
+};
 
-<div class="day-row">
-  <div class="badge badge-warn">Mon 7/13<br>Home</div>
-  <div>
-    <div class="day-title">Travel home <span class="wpill wpill-rain">⛈ 70% storms</span></div>
-    <div class="day-sub">High storm chance — build buffer time, especially if flying</div>
-    <div><span class="tag">Casual travel outfit</span></div>
-  </div>
-</div>
+const checklist = document.getElementById('checklist');
+let totalItems = 0;
 
-<h2>Outfit totals — packing light</h2>
-<div class="totals">
-  <div class="tcard"><div class="tnum">3</div><div class="tlabel">Golf outfits</div></div>
-  <div class="tcard"><div class="tnum">4</div><div class="tlabel">Casual outfits</div></div>
-  <div class="tcard"><div class="tnum">5</div><div class="tlabel">Nights</div></div>
-  <div class="tcard"><div class="tnum">1</div><div class="tlabel">Rain-risk round</div></div>
-</div>
+Object.entries(data).forEach(([section, items]) => {
+  const sectionDiv = document.createElement('div');
+  sectionDiv.className = 'section';
 
-<h2>Golf bag</h2>
-<ul>
-  <li>3 moisture-wicking polo shirts — one per round, no doubling up in this heat</li>
-  <li>2 pairs golf shorts — alternate across 3 rounds</li>
-  <li>Golf shoes — wear on travel day, saves bag space</li>
-  <li>3 pairs golf socks</li>
-  <li>Lightweight packable rain jacket — Saturday storms are real; skip rain pants to stay light</li>
-  <li>2 golf caps — sweat-soaked by hole 9, you'll want a dry backup</li>
-  <li>3–4 extra gloves — heat and humidity eat through them fast</li>
-  <li>2 towels — one for clubs, one for you</li>
-  <li>Insulated water bottle — plan for 1+ gallon per round at 90°F</li>
-  <li>SPF 50+ sunscreen — 10 hrs of direct sun per day</li>
-  <li>Electrolyte packets — Gatorade on the cart isn't enough in this heat</li>
-</ul>
+  const headerDiv = document.createElement('div');
+  headerDiv.className = 'section-header';
+  headerDiv.textContent = section;
+  sectionDiv.appendChild(headerDiv);
 
-<h2>Casual / off-course</h2>
-<ul>
-  <li>4 casual shirts — arrival, 3 golf-day evenings; re-wear one if needed</li>
-  <li>2 pairs casual shorts — mix and match all week</li>
-  <li>Clean casual shoes/sneakers — keep golf shoes off the dinner table</li>
-  <li>Flip flops — hotel room, evening Riverwalk walks</li>
-  <li>2 sets sleepwear</li>
-  <li>5 pairs everyday socks + 5 pairs underwear</li>
-</ul>
+  const ul = document.createElement('ul');
+  items.forEach((item, idx) => {
+    totalItems++;
+    const li = document.createElement('li');
+    const id = section.replace(/\s+/g,'') + idx;
+    li.innerHTML = `<input type="checkbox" id="${id}"><span>${item}</span>`;
+    li.onclick = (e) => {
+      if (e.target.tagName !== 'INPUT') {
+        const cb = li.querySelector('input');
+        cb.checked = !cb.checked;
+      }
+      li.classList.toggle('checked', li.querySelector('input').checked);
+      updateProgress();
+      saveState();
+    };
+    li.querySelector('input').onclick = (e) => e.stopPropagation();
+    li.querySelector('input').onchange = () => {
+      li.classList.toggle('checked', li.querySelector('input').checked);
+      updateProgress();
+      saveState();
+    };
+    ul.appendChild(li);
+  });
+  sectionDiv.appendChild(ul);
+  checklist.appendChild(sectionDiv);
+});
 
-<h2>Easy-to-forget essentials</h2>
-<ul>
-  <li>Light undershirt for your suit — 88°F wedding day, church or venue likely air-conditioned but the parking lot isn't</li>
-  <li>Extra deodorant — humidity and heat make this non-negotiable</li>
-  <li>Blister pads — new courses + heat + sweat = hot spots fast</li>
-  <li>Meds — 6-day supply plus a couple extra</li>
-  <li>All chargers + power bank — long golf days drain your phone</li>
-  <li>Sunglasses — essential for 10-hour sun exposure days</li>
-  <li>Bug spray — Detroit summer evenings near the river get mosquito-heavy</li>
-  <li>Small laundry bag — contains the golf clothes before they take over your suitcase</li>
-  <li>Cash — some Detroit-area courses and local spots still prefer it</li>
-</ul>
+function updateProgress() {
+  const total = document.querySelectorAll('input[type="checkbox"]').length;
+  const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
+  const pct = total ? Math.round((checked/total)*100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${checked} of ${total} packed`;
+}
 
-<div class="alert alert-info">ℹ️ Monday departure has a 70% storm chance. If flying, check your flight early and aim to leave before noon if you can — Detroit summer storms tend to peak in the afternoon.</div>
+function saveState() {
+  const state = {};
+  document.querySelectorAll('input[type="checkbox"]').forEach(cb => state[cb.id] = cb.checked);
+  window.__packingState = state;
+}
+
+function resetAll() {
+  document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+    cb.checked = false;
+    cb.closest('li').classList.remove('checked');
+  });
+  updateProgress();
+  saveState();
+}
+
+updateProgress();
+</script>
 
 </body>
 </html>
